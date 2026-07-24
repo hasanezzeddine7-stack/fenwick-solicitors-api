@@ -16,12 +16,7 @@ export function notFoundHandler(req: Request, res: Response): void {
  * logged in full but answered with a flat 500: the caller has no use for a
  * stack trace and an attacker has every use for one.
  */
-export function errorHandler(
-  err: unknown,
-  _req: Request,
-  res: Response,
-  _next: NextFunction
-): void {
+export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
   // A body express itself could not parse never reaches a schema, so it is
   // turned into the same validation error a schema would have raised.
   if (err instanceof SyntaxError && 'body' in err) {

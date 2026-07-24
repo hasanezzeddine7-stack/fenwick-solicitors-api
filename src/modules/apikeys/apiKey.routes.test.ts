@@ -30,9 +30,7 @@ describe('api keys', () => {
     const app = buildApp();
     const issued = await withKey(app, 'post', '/api-keys').send({ label: 'office desk' });
 
-    const res = await request(app)
-      .get('/api-keys')
-      .set('Authorization', `Bearer ${issued.body.token}`);
+    const res = await request(app).get('/api-keys').set('Authorization', `Bearer ${issued.body.token}`);
     expect(res.status).toBe(200);
   });
 
@@ -42,9 +40,7 @@ describe('api keys', () => {
 
     await withKey(app, 'post', `/api-keys/${issued.body.id}/revoke`);
 
-    const res = await request(app)
-      .get('/api-keys')
-      .set('Authorization', `Bearer ${issued.body.token}`);
+    const res = await request(app).get('/api-keys').set('Authorization', `Bearer ${issued.body.token}`);
     expect(res.status).toBe(401);
   });
 
@@ -59,9 +55,7 @@ describe('api keys', () => {
   it('turns away a key nobody issued', async () => {
     const app = buildApp();
 
-    expect((await request(app).get('/api-keys').set('Authorization', 'Bearer nope')).status).toBe(
-      401
-    );
+    expect((await request(app).get('/api-keys').set('Authorization', 'Bearer nope')).status).toBe(401);
     expect((await withKey(app, 'post', '/api-keys/999999/revoke')).status).toBe(404);
   });
 });

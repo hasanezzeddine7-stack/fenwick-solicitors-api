@@ -55,7 +55,7 @@ export class AuthService {
     const row = this.db
       .prepare(
         `INSERT INTO users (email, full_name, password_hash, role)
-         VALUES (?, ?, ?, ?) RETURNING *`
+         VALUES (?, ?, ?, ?) RETURNING *`,
       )
       .get(email.toLowerCase(), fullName, hashPassword(password), role) as unknown as UserRow;
     return toUser(row);
@@ -90,7 +90,7 @@ export class AuthService {
       .prepare(
         `SELECT u.* FROM sessions s
            JOIN users u ON u.id = s.user_id
-          WHERE s.token = ? AND s.expires_at > ?`
+          WHERE s.token = ? AND s.expires_at > ?`,
       )
       .get(token, new Date().toISOString()) as unknown as UserRow | undefined;
     if (!row) throw new UnauthorisedError('That session has run out');
