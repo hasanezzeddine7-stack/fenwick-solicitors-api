@@ -15,7 +15,7 @@ describe('request validation', () => {
       validateRequest({ body: z.object({ name: z.string().min(2) }).strict() }),
       (req, res) => {
         res.json(req.body);
-      }
+      },
     );
     app.use(errorHandler);
     return app;
