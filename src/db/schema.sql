@@ -63,3 +63,19 @@ CREATE TABLE IF NOT EXISTS offices (
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS offices_code_idx ON offices (code);
+
+-- A solicitor or paralegal who bills time. The SRA number is the
+-- * regulator's and unique across the firm - it follows the person - and the
+-- * hourly rate is theirs: a partner's hour and a trainee's hour on the same
+-- * matter do not cost the client the same.
+CREATE TABLE IF NOT EXISTS fee_earners (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  office_id INTEGER NOT NULL REFERENCES offices(id) ON DELETE CASCADE,
+  sra_number TEXT NOT NULL,
+  name TEXT NOT NULL,
+  grade TEXT NOT NULL,
+  hourly_rate_pence INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS fee_earners_sra_number_idx ON fee_earners (sra_number);
