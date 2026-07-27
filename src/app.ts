@@ -8,6 +8,10 @@ import { requestLogger } from './middleware/requestLogger';
 import { createApiKeyRouter } from './modules/apikeys/apiKey.routes';
 import { createAuditRouter } from './modules/audit/audit.routes';
 import { createAuthRouter } from './modules/auth/auth.routes';
+import {
+  createFeeEarnerRouter,
+  createOfficeFeeEarnerRouter,
+} from './modules/feeearners/feeEarner.routes';
 import { createOfficeRouter } from './modules/offices/office.routes';
 
 export function createApp(db: Database): Express {
@@ -28,6 +32,8 @@ export function createApp(db: Database): Express {
   app.use('/api-keys', requireApiKey, createApiKeyRouter(db));
   app.use('/audit', requireApiKey, createAuditRouter(db));
   app.use('/offices', requireApiKey, createOfficeRouter(db));
+  app.use('/offices', requireApiKey, createOfficeFeeEarnerRouter(db));
+  app.use('/fee-earners', requireApiKey, createFeeEarnerRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
