@@ -31,3 +31,25 @@ export async function makeOffice(app: Express, fields: Record<string, unknown> =
   }
   return res.body.id as number;
 }
+
+export async function makeFeeEarner(
+  app: Express,
+  fields: Record<string, unknown> = {},
+): Promise<number> {
+  const n = next();
+  const { officeId: parent, ...rest } = fields as { officeId?: number };
+  const officeId = parent ?? (await makeOffice(app));
+  const res = await api(app)
+    .post(`/offices/${officeId}/fee-earners`)
+    .send({
+      sraNumber: `SRA-644120${n}`,
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeFeeEarner: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
