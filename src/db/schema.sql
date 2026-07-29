@@ -79,3 +79,15 @@ CREATE TABLE IF NOT EXISTS fee_earners (
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS fee_earners_sra_number_idx ON fee_earners (sra_number);
+
+-- Somebody the firm acts for. A plain record - who they are and when they
+-- * were taken on; the matters and the bills are held elsewhere.
+CREATE TABLE IF NOT EXISTS clients (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  client_ref TEXT NOT NULL,
+  name TEXT NOT NULL,
+  onboarded_on TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS clients_client_ref_idx ON clients (client_ref);

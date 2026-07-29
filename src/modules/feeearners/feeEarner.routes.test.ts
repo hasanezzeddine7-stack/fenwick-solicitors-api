@@ -13,14 +13,12 @@ describe('feeearners over the wire', () => {
     const app = buildApp();
     const officeId = await makeOffice(app);
 
-    const made = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const made = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     expect(made.status).toBe(201);
 
     const listed = await api(app).get(`/offices/${officeId}/fee-earners`);
@@ -32,14 +30,12 @@ describe('feeearners over the wire', () => {
     const app = buildApp();
     const officeId = await makeOffice(app);
 
-    const made = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const made = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     expect(Object.keys(made.body).sort()).toEqual([
       'createdAt',
       'grade',
@@ -56,14 +52,12 @@ describe('feeearners over the wire', () => {
     const app = buildApp();
     const officeId = await makeOffice(app);
 
-    const made = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const made = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     const read = await api(app).get(`/fee-earners/${made.body.id}`);
     expect(read.status).toBe(200);
     expect(read.body.id).toBe(made.body.id);
@@ -76,15 +70,13 @@ describe('feeearners over the wire', () => {
     const app = buildApp();
     const officeId = await makeOffice(app);
 
-    const res = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-        nonesuch: 1,
-      });
+    const res = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+      nonesuch: 1,
+    });
     expect(res.status).toBe(400);
   });
 
@@ -100,24 +92,20 @@ describe('feeearners over the wire', () => {
     const app = buildApp();
     const officeId = await makeOffice(app);
 
-    const first = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const first = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     expect(first.status).toBe(201);
 
-    const again = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const again = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     expect(again.status).toBe(409);
   });
 
@@ -125,14 +113,12 @@ describe('feeearners over the wire', () => {
     const app = buildApp();
     const officeId = await makeOffice(app);
 
-    const made = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const made = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     const patched = await api(app).patch(`/fee-earners/${made.body.id}`).send({ grade: 'associate' });
     expect(patched.status).toBe(200);
     expect(patched.body.grade).toEqual('associate');
@@ -142,14 +128,12 @@ describe('feeearners over the wire', () => {
     const app = buildApp();
     const officeId = await makeOffice(app);
 
-    const made = await api(app)
-      .post(`/offices/${officeId}/fee-earners`)
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const made = await api(app).post(`/offices/${officeId}/fee-earners`).send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     const patched = await api(app).patch(`/fee-earners/${made.body.id}`).send({});
     expect(patched.status).toBe(400);
   });
@@ -157,14 +141,12 @@ describe('feeearners over the wire', () => {
   it('404s when the office is not there', async () => {
     const app = buildApp();
 
-    const res = await api(app)
-      .post('/offices/999999/fee-earners')
-      .send({
-        sraNumber: 'SRA-644120',
-        name: 'Tunde Oyelaran',
-        grade: 'associate',
-        hourlyRatePence: 24000,
-      });
+    const res = await api(app).post('/offices/999999/fee-earners').send({
+      sraNumber: 'SRA-644120',
+      name: 'Tunde Oyelaran',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
     expect(res.status).toBe(404);
   });
 
