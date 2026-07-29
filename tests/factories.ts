@@ -53,3 +53,19 @@ export async function makeFeeEarner(
   }
   return res.body.id as number;
 }
+
+export async function makeClient(app: Express, fields: Record<string, unknown> = {}): Promise<number> {
+  const n = next();
+  const res = await api(app)
+    .post('/clients')
+    .send({
+      clientRef: `CL-8420${n}`,
+      name: 'Harbourside Developments Ltd',
+      onboardedOn: '2024-01-15',
+      ...fields,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeClient: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
