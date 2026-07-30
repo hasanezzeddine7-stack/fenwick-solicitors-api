@@ -91,3 +91,19 @@ CREATE TABLE IF NOT EXISTS clients (
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS clients_client_ref_idx ON clients (client_ref);
+
+-- One instruction from a client - a conveyance, a dispute, an estate. Time
+-- * and disbursements are recorded against it and it is billed from it. It is open
+-- * while the work runs and closed once the file is put away; a closed matter
+-- * takes no more time, because a bill has been drawn and the file is done.
+CREATE TABLE IF NOT EXISTS matters (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE CASCADE,
+  reference TEXT NOT NULL,
+  area TEXT NOT NULL,
+  opened_on TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open',
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS matters_reference_idx ON matters (reference);
