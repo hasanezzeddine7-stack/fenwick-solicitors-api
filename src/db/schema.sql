@@ -107,3 +107,20 @@ CREATE TABLE IF NOT EXISTS matters (
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS matters_reference_idx ON matters (reference);
+
+-- A unit of a fee earner's time on a matter. Time is recorded in units of
+-- * six minutes - a tenth of an hour - and charged at that fee earner's hourly
+-- * rate, so eleven units is an hour and six minutes' worth. The charge is worked
+-- * out at the rate on the day and then held, because a rate review next quarter
+-- * must not reprice work already recorded.
+CREATE TABLE IF NOT EXISTS time_entries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  matter_id INTEGER NOT NULL REFERENCES matters(id) ON DELETE CASCADE,
+  fee_earner_id INTEGER NOT NULL,
+  worked_on TEXT NOT NULL,
+  units INTEGER NOT NULL,
+  narrative TEXT NOT NULL,
+  amount_pence INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
