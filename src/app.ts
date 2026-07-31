@@ -13,6 +13,7 @@ import {
   createFeeEarnerRouter,
   createOfficeFeeEarnerRouter,
 } from './modules/feeearners/feeEarner.routes';
+import { createClientMatterRouter, createMatterRouter } from './modules/matters/matter.routes';
 import { createOfficeRouter } from './modules/offices/office.routes';
 
 export function createApp(db: Database): Express {
@@ -36,6 +37,8 @@ export function createApp(db: Database): Express {
   app.use('/offices', requireApiKey, createOfficeFeeEarnerRouter(db));
   app.use('/fee-earners', requireApiKey, createFeeEarnerRouter(db));
   app.use('/clients', requireApiKey, createClientRouter(db));
+  app.use('/clients', requireApiKey, createClientMatterRouter(db));
+  app.use('/matters', requireApiKey, createMatterRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
