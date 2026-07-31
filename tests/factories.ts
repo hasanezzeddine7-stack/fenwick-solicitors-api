@@ -69,3 +69,21 @@ export async function makeClient(app: Express, fields: Record<string, unknown> =
   }
   return res.body.id as number;
 }
+
+export async function makeMatter(app: Express, fields: Record<string, unknown> = {}): Promise<number> {
+  const n = next();
+  const { clientId: parent, ...rest } = fields as { clientId?: number };
+  const clientId = parent ?? (await makeClient(app));
+  const res = await api(app)
+    .post(`/clients/${clientId}/matters`)
+    .send({
+      reference: `FEN/2025/0412${n}`,
+      area: 'conveyancing',
+      openedOn: '2025-02-03',
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeMatter: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
