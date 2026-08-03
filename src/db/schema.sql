@@ -124,3 +124,17 @@ CREATE TABLE IF NOT EXISTS time_entries (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
+
+-- Money the firm pays out on a matter to somebody else - a search fee, a
+-- * court fee, counsel. It is passed on to the client at what it cost, not marked
+-- * up, and it is kept apart from the firm's own time so a bill can show the two
+-- * separately and VAT can be taken on the right one.
+CREATE TABLE IF NOT EXISTS disbursements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  matter_id INTEGER NOT NULL REFERENCES matters(id) ON DELETE CASCADE,
+  incurred_on TEXT NOT NULL,
+  description TEXT NOT NULL,
+  amount_pence INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);

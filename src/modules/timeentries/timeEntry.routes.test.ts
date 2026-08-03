@@ -14,14 +14,12 @@ describe('timeentries over the wire', () => {
     const matterId = await makeMatter(app);
     const feeEarnerId = await makeFeeEarner(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/time-entries`)
-      .send({
-        feeEarnerId: feeEarnerId,
-        workedOn: '2025-02-10',
-        units: 11,
-        narrative: 'Reviewing contract pack',
-      });
+    const made = await api(app).post(`/matters/${matterId}/time-entries`).send({
+      feeEarnerId: feeEarnerId,
+      workedOn: '2025-02-10',
+      units: 11,
+      narrative: 'Reviewing contract pack',
+    });
     expect(made.status).toBe(201);
 
     const listed = await api(app).get(`/matters/${matterId}/time-entries`);
@@ -34,14 +32,12 @@ describe('timeentries over the wire', () => {
     const matterId = await makeMatter(app);
     const feeEarnerId = await makeFeeEarner(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/time-entries`)
-      .send({
-        feeEarnerId: feeEarnerId,
-        workedOn: '2025-02-10',
-        units: 11,
-        narrative: 'Reviewing contract pack',
-      });
+    const made = await api(app).post(`/matters/${matterId}/time-entries`).send({
+      feeEarnerId: feeEarnerId,
+      workedOn: '2025-02-10',
+      units: 11,
+      narrative: 'Reviewing contract pack',
+    });
     expect(Object.keys(made.body).sort()).toEqual([
       'amountPence',
       'createdAt',
@@ -60,14 +56,12 @@ describe('timeentries over the wire', () => {
     const matterId = await makeMatter(app);
     const feeEarnerId = await makeFeeEarner(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/time-entries`)
-      .send({
-        feeEarnerId: feeEarnerId,
-        workedOn: '2025-02-10',
-        units: 11,
-        narrative: 'Reviewing contract pack',
-      });
+    const made = await api(app).post(`/matters/${matterId}/time-entries`).send({
+      feeEarnerId: feeEarnerId,
+      workedOn: '2025-02-10',
+      units: 11,
+      narrative: 'Reviewing contract pack',
+    });
     const read = await api(app).get(`/time-entries/${made.body.id}`);
     expect(read.status).toBe(200);
     expect(read.body.id).toBe(made.body.id);
@@ -81,15 +75,13 @@ describe('timeentries over the wire', () => {
     const matterId = await makeMatter(app);
     const feeEarnerId = await makeFeeEarner(app);
 
-    const res = await api(app)
-      .post(`/matters/${matterId}/time-entries`)
-      .send({
-        feeEarnerId: feeEarnerId,
-        workedOn: '2025-02-10',
-        units: 11,
-        narrative: 'Reviewing contract pack',
-        nonesuch: 1,
-      });
+    const res = await api(app).post(`/matters/${matterId}/time-entries`).send({
+      feeEarnerId: feeEarnerId,
+      workedOn: '2025-02-10',
+      units: 11,
+      narrative: 'Reviewing contract pack',
+      nonesuch: 1,
+    });
     expect(res.status).toBe(400);
   });
 
@@ -104,14 +96,12 @@ describe('timeentries over the wire', () => {
   it('404s when the matter is not there', async () => {
     const app = buildApp();
 
-    const res = await api(app)
-      .post('/matters/999999/time-entries')
-      .send({
-        feeEarnerId: 1,
-        workedOn: '2025-02-10',
-        units: 11,
-        narrative: 'Reviewing contract pack',
-      });
+    const res = await api(app).post('/matters/999999/time-entries').send({
+      feeEarnerId: 1,
+      workedOn: '2025-02-10',
+      units: 11,
+      narrative: 'Reviewing contract pack',
+    });
     expect(res.status).toBe(404);
   });
 
