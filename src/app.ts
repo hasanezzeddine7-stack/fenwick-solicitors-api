@@ -15,6 +15,10 @@ import {
 } from './modules/feeearners/feeEarner.routes';
 import { createClientMatterRouter, createMatterRouter } from './modules/matters/matter.routes';
 import { createOfficeRouter } from './modules/offices/office.routes';
+import {
+  createMatterTimeEntryRouter,
+  createTimeEntryRouter,
+} from './modules/timeentries/timeEntry.routes';
 
 export function createApp(db: Database): Express {
   const app = express();
@@ -39,6 +43,8 @@ export function createApp(db: Database): Express {
   app.use('/clients', requireApiKey, createClientRouter(db));
   app.use('/clients', requireApiKey, createClientMatterRouter(db));
   app.use('/matters', requireApiKey, createMatterRouter(db));
+  app.use('/matters', requireApiKey, createMatterTimeEntryRouter(db));
+  app.use('/time-entries', requireApiKey, createTimeEntryRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
