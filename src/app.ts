@@ -10,6 +10,10 @@ import { createAuditRouter } from './modules/audit/audit.routes';
 import { createAuthRouter } from './modules/auth/auth.routes';
 import { createClientRouter } from './modules/clients/client.routes';
 import {
+  createDisbursementRouter,
+  createMatterDisbursementRouter,
+} from './modules/disbursements/disbursement.routes';
+import {
   createFeeEarnerRouter,
   createOfficeFeeEarnerRouter,
 } from './modules/feeearners/feeEarner.routes';
@@ -45,6 +49,8 @@ export function createApp(db: Database): Express {
   app.use('/matters', requireApiKey, createMatterRouter(db));
   app.use('/matters', requireApiKey, createMatterTimeEntryRouter(db));
   app.use('/time-entries', requireApiKey, createTimeEntryRouter(db));
+  app.use('/matters', requireApiKey, createMatterDisbursementRouter(db));
+  app.use('/disbursements', requireApiKey, createDisbursementRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
