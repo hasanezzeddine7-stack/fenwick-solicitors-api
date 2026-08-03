@@ -87,3 +87,26 @@ export async function makeMatter(app: Express, fields: Record<string, unknown> =
   }
   return res.body.id as number;
 }
+
+export async function makeTimeEntry(
+  app: Express,
+  fields: Record<string, unknown> = {},
+): Promise<number> {
+  const n = next();
+  const { matterId: parent, ...rest } = fields as { matterId?: number };
+  const matterId = parent ?? (await makeMatter(app));
+  const feeEarnerId = await makeFeeEarner(app);
+  const res = await api(app)
+    .post(`/matters/${matterId}/time-entries`)
+    .send({
+      feeEarnerId: feeEarnerId,
+      workedOn: '2025-02-10',
+      units: 11,
+      narrative: 'Reviewing contract pack',
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeTimeEntry: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
