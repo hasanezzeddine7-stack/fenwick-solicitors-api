@@ -110,3 +110,24 @@ export async function makeTimeEntry(
   }
   return res.body.id as number;
 }
+
+export async function makeDisbursement(
+  app: Express,
+  fields: Record<string, unknown> = {},
+): Promise<number> {
+  const n = next();
+  const { matterId: parent, ...rest } = fields as { matterId?: number };
+  const matterId = parent ?? (await makeMatter(app));
+  const res = await api(app)
+    .post(`/matters/${matterId}/disbursements`)
+    .send({
+      incurredOn: '2025-02-11',
+      description: 'Land Registry official copies',
+      amountPence: 300,
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeDisbursement: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
