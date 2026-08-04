@@ -13,13 +13,11 @@ describe('disbursements over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/disbursements`)
-      .send({
-        incurredOn: '2025-02-11',
-        description: 'Land Registry official copies',
-        amountPence: 300,
-      });
+    const made = await api(app).post(`/matters/${matterId}/disbursements`).send({
+      incurredOn: '2025-02-11',
+      description: 'Land Registry official copies',
+      amountPence: 300,
+    });
     expect(made.status).toBe(201);
 
     const listed = await api(app).get(`/matters/${matterId}/disbursements`);
@@ -31,13 +29,11 @@ describe('disbursements over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/disbursements`)
-      .send({
-        incurredOn: '2025-02-11',
-        description: 'Land Registry official copies',
-        amountPence: 300,
-      });
+    const made = await api(app).post(`/matters/${matterId}/disbursements`).send({
+      incurredOn: '2025-02-11',
+      description: 'Land Registry official copies',
+      amountPence: 300,
+    });
     expect(Object.keys(made.body).sort()).toEqual([
       'amountPence',
       'createdAt',
@@ -53,13 +49,11 @@ describe('disbursements over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/disbursements`)
-      .send({
-        incurredOn: '2025-02-11',
-        description: 'Land Registry official copies',
-        amountPence: 300,
-      });
+    const made = await api(app).post(`/matters/${matterId}/disbursements`).send({
+      incurredOn: '2025-02-11',
+      description: 'Land Registry official copies',
+      amountPence: 300,
+    });
     const read = await api(app).get(`/disbursements/${made.body.id}`);
     expect(read.status).toBe(200);
     expect(read.body.id).toBe(made.body.id);
@@ -72,14 +66,12 @@ describe('disbursements over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const res = await api(app)
-      .post(`/matters/${matterId}/disbursements`)
-      .send({
-        incurredOn: '2025-02-11',
-        description: 'Land Registry official copies',
-        amountPence: 300,
-        nonesuch: 1,
-      });
+    const res = await api(app).post(`/matters/${matterId}/disbursements`).send({
+      incurredOn: '2025-02-11',
+      description: 'Land Registry official copies',
+      amountPence: 300,
+      nonesuch: 1,
+    });
     expect(res.status).toBe(400);
   });
 
@@ -94,13 +86,11 @@ describe('disbursements over the wire', () => {
   it('404s when the matter is not there', async () => {
     const app = buildApp();
 
-    const res = await api(app)
-      .post('/matters/999999/disbursements')
-      .send({
-        incurredOn: '2025-02-11',
-        description: 'Land Registry official copies',
-        amountPence: 300,
-      });
+    const res = await api(app).post('/matters/999999/disbursements').send({
+      incurredOn: '2025-02-11',
+      description: 'Land Registry official copies',
+      amountPence: 300,
+    });
     expect(res.status).toBe(404);
   });
 
