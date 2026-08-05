@@ -131,3 +131,21 @@ export async function makeDisbursement(
   }
   return res.body.id as number;
 }
+
+export async function makeHearing(app: Express, fields: Record<string, unknown> = {}): Promise<number> {
+  const n = next();
+  const { matterId: parent, ...rest } = fields as { matterId?: number };
+  const matterId = parent ?? (await makeMatter(app));
+  const res = await api(app)
+    .post(`/matters/${matterId}/hearings`)
+    .send({
+      listedFor: '2025-05-14',
+      court: 'Bristol County Court',
+      note: 'Directions hearing',
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeHearing: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
