@@ -62,14 +62,12 @@ describe('hearings over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const res = await api(app)
-      .post(`/matters/${matterId}/hearings`)
-      .send({
-        listedFor: '2025-05-14',
-        court: 'Bristol County Court',
-        note: 'Directions hearing',
-        nonesuch: 1,
-      });
+    const res = await api(app).post(`/matters/${matterId}/hearings`).send({
+      listedFor: '2025-05-14',
+      court: 'Bristol County Court',
+      note: 'Directions hearing',
+      nonesuch: 1,
+    });
     expect(res.status).toBe(400);
   });
 
