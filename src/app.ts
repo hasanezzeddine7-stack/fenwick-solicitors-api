@@ -17,6 +17,7 @@ import {
   createFeeEarnerRouter,
   createOfficeFeeEarnerRouter,
 } from './modules/feeearners/feeEarner.routes';
+import { createHearingRouter, createMatterHearingRouter } from './modules/hearings/hearing.routes';
 import { createClientMatterRouter, createMatterRouter } from './modules/matters/matter.routes';
 import { createOfficeRouter } from './modules/offices/office.routes';
 import {
@@ -51,6 +52,8 @@ export function createApp(db: Database): Express {
   app.use('/time-entries', requireApiKey, createTimeEntryRouter(db));
   app.use('/matters', requireApiKey, createMatterDisbursementRouter(db));
   app.use('/disbursements', requireApiKey, createDisbursementRouter(db));
+  app.use('/matters', requireApiKey, createMatterHearingRouter(db));
+  app.use('/hearings', requireApiKey, createHearingRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
