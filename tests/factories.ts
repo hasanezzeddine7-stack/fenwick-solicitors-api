@@ -149,3 +149,23 @@ export async function makeHearing(app: Express, fields: Record<string, unknown> 
   }
   return res.body.id as number;
 }
+
+export async function makeDeadline(
+  app: Express,
+  fields: Record<string, unknown> = {},
+): Promise<number> {
+  const n = next();
+  const { matterId: parent, ...rest } = fields as { matterId?: number };
+  const matterId = parent ?? (await makeMatter(app));
+  const res = await api(app)
+    .post(`/matters/${matterId}/deadlines`)
+    .send({
+      dueOn: '2025-06-30',
+      description: 'Serve particulars of claim',
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeDeadline: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
