@@ -9,6 +9,7 @@ import { createApiKeyRouter } from './modules/apikeys/apiKey.routes';
 import { createAuditRouter } from './modules/audit/audit.routes';
 import { createAuthRouter } from './modules/auth/auth.routes';
 import { createClientRouter } from './modules/clients/client.routes';
+import { createDeadlineRouter, createMatterDeadlineRouter } from './modules/deadlines/deadline.routes';
 import {
   createDisbursementRouter,
   createMatterDisbursementRouter,
@@ -54,6 +55,8 @@ export function createApp(db: Database): Express {
   app.use('/disbursements', requireApiKey, createDisbursementRouter(db));
   app.use('/matters', requireApiKey, createMatterHearingRouter(db));
   app.use('/hearings', requireApiKey, createHearingRouter(db));
+  app.use('/matters', requireApiKey, createMatterDeadlineRouter(db));
+  app.use('/deadlines', requireApiKey, createDeadlineRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
