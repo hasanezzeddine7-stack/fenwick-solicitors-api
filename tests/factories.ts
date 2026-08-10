@@ -169,3 +169,24 @@ export async function makeDeadline(
   }
   return res.body.id as number;
 }
+
+export async function makeDocument(
+  app: Express,
+  fields: Record<string, unknown> = {},
+): Promise<number> {
+  const n = next();
+  const { matterId: parent, ...rest } = fields as { matterId?: number };
+  const matterId = parent ?? (await makeMatter(app));
+  const res = await api(app)
+    .post(`/matters/${matterId}/documents`)
+    .send({
+      filedOn: '2025-02-20',
+      title: 'Draft contract of sale',
+      kind: 'contract',
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeDocument: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
