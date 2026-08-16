@@ -190,3 +190,21 @@ export async function makeDocument(
   }
   return res.body.id as number;
 }
+
+export async function makeLetter(app: Express, fields: Record<string, unknown> = {}): Promise<number> {
+  const n = next();
+  const { matterId: parent, ...rest } = fields as { matterId?: number };
+  const matterId = parent ?? (await makeMatter(app));
+  const res = await api(app)
+    .post(`/matters/${matterId}/correspondence`)
+    .send({
+      sentOn: '2025-02-12',
+      direction: 'outbound',
+      summary: 'Letter to other side enclosing draft contract',
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeLetter: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
