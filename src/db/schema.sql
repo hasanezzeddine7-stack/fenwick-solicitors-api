@@ -191,3 +191,17 @@ CREATE TABLE IF NOT EXISTS correspondence (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
+
+-- A formal promise given on a matter - to hold money, to send a document,
+-- * to redeem a charge. It binds the firm until it is discharged, and it discharges
+-- * once; an undertaking marked discharged that was not is how a firm ends up before
+-- * the tribunal, so it does not un-discharge.
+CREATE TABLE IF NOT EXISTS undertakings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  matter_id INTEGER NOT NULL REFERENCES matters(id) ON DELETE CASCADE,
+  given_on TEXT NOT NULL,
+  wording TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'outstanding',
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);

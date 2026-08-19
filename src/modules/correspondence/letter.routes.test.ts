@@ -13,13 +13,11 @@ describe('correspondence over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/correspondence`)
-      .send({
-        sentOn: '2025-02-12',
-        direction: 'outbound',
-        summary: 'Letter to other side enclosing draft contract',
-      });
+    const made = await api(app).post(`/matters/${matterId}/correspondence`).send({
+      sentOn: '2025-02-12',
+      direction: 'outbound',
+      summary: 'Letter to other side enclosing draft contract',
+    });
     expect(made.status).toBe(201);
 
     const listed = await api(app).get(`/matters/${matterId}/correspondence`);
@@ -31,13 +29,11 @@ describe('correspondence over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/correspondence`)
-      .send({
-        sentOn: '2025-02-12',
-        direction: 'outbound',
-        summary: 'Letter to other side enclosing draft contract',
-      });
+    const made = await api(app).post(`/matters/${matterId}/correspondence`).send({
+      sentOn: '2025-02-12',
+      direction: 'outbound',
+      summary: 'Letter to other side enclosing draft contract',
+    });
     expect(Object.keys(made.body).sort()).toEqual([
       'createdAt',
       'direction',
@@ -53,13 +49,11 @@ describe('correspondence over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/correspondence`)
-      .send({
-        sentOn: '2025-02-12',
-        direction: 'outbound',
-        summary: 'Letter to other side enclosing draft contract',
-      });
+    const made = await api(app).post(`/matters/${matterId}/correspondence`).send({
+      sentOn: '2025-02-12',
+      direction: 'outbound',
+      summary: 'Letter to other side enclosing draft contract',
+    });
     const read = await api(app).get(`/correspondence/${made.body.id}`);
     expect(read.status).toBe(200);
     expect(read.body.id).toBe(made.body.id);
@@ -72,14 +66,12 @@ describe('correspondence over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const res = await api(app)
-      .post(`/matters/${matterId}/correspondence`)
-      .send({
-        sentOn: '2025-02-12',
-        direction: 'outbound',
-        summary: 'Letter to other side enclosing draft contract',
-        nonesuch: 1,
-      });
+    const res = await api(app).post(`/matters/${matterId}/correspondence`).send({
+      sentOn: '2025-02-12',
+      direction: 'outbound',
+      summary: 'Letter to other side enclosing draft contract',
+      nonesuch: 1,
+    });
     expect(res.status).toBe(400);
   });
 
@@ -94,13 +86,11 @@ describe('correspondence over the wire', () => {
   it('404s when the matter is not there', async () => {
     const app = buildApp();
 
-    const res = await api(app)
-      .post('/matters/999999/correspondence')
-      .send({
-        sentOn: '2025-02-12',
-        direction: 'outbound',
-        summary: 'Letter to other side enclosing draft contract',
-      });
+    const res = await api(app).post('/matters/999999/correspondence').send({
+      sentOn: '2025-02-12',
+      direction: 'outbound',
+      summary: 'Letter to other side enclosing draft contract',
+    });
     expect(res.status).toBe(404);
   });
 
