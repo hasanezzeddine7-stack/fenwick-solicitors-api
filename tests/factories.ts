@@ -208,3 +208,23 @@ export async function makeLetter(app: Express, fields: Record<string, unknown> =
   }
   return res.body.id as number;
 }
+
+export async function makeUndertaking(
+  app: Express,
+  fields: Record<string, unknown> = {},
+): Promise<number> {
+  const n = next();
+  const { matterId: parent, ...rest } = fields as { matterId?: number };
+  const matterId = parent ?? (await makeMatter(app));
+  const res = await api(app)
+    .post(`/matters/${matterId}/undertakings`)
+    .send({
+      givenOn: '2025-03-01',
+      wording: 'To hold the deposit to the order of the other side pending completion',
+      ...rest,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeUndertaking: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
