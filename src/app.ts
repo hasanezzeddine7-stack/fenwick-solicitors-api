@@ -27,6 +27,10 @@ import {
   createMatterTimeEntryRouter,
   createTimeEntryRouter,
 } from './modules/timeentries/timeEntry.routes';
+import {
+  createMatterUndertakingRouter,
+  createUndertakingRouter,
+} from './modules/undertakings/undertaking.routes';
 
 export function createApp(db: Database): Express {
   const app = express();
@@ -63,6 +67,8 @@ export function createApp(db: Database): Express {
   app.use('/documents', requireApiKey, createDocumentRouter(db));
   app.use('/matters', requireApiKey, createMatterLetterRouter(db));
   app.use('/correspondence', requireApiKey, createLetterRouter(db));
+  app.use('/matters', requireApiKey, createMatterUndertakingRouter(db));
+  app.use('/undertakings', requireApiKey, createUndertakingRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
