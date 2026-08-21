@@ -13,12 +13,10 @@ describe('undertakings over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/undertakings`)
-      .send({
-        givenOn: '2025-03-01',
-        wording: 'To hold the deposit to the order of the other side pending completion',
-      });
+    const made = await api(app).post(`/matters/${matterId}/undertakings`).send({
+      givenOn: '2025-03-01',
+      wording: 'To hold the deposit to the order of the other side pending completion',
+    });
     expect(made.status).toBe(201);
     expect(made.body.status).toBe('outstanding');
 
@@ -31,12 +29,10 @@ describe('undertakings over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/undertakings`)
-      .send({
-        givenOn: '2025-03-01',
-        wording: 'To hold the deposit to the order of the other side pending completion',
-      });
+    const made = await api(app).post(`/matters/${matterId}/undertakings`).send({
+      givenOn: '2025-03-01',
+      wording: 'To hold the deposit to the order of the other side pending completion',
+    });
     expect(Object.keys(made.body).sort()).toEqual([
       'createdAt',
       'givenOn',
@@ -52,12 +48,10 @@ describe('undertakings over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const made = await api(app)
-      .post(`/matters/${matterId}/undertakings`)
-      .send({
-        givenOn: '2025-03-01',
-        wording: 'To hold the deposit to the order of the other side pending completion',
-      });
+    const made = await api(app).post(`/matters/${matterId}/undertakings`).send({
+      givenOn: '2025-03-01',
+      wording: 'To hold the deposit to the order of the other side pending completion',
+    });
     const read = await api(app).get(`/undertakings/${made.body.id}`);
     expect(read.status).toBe(200);
     expect(read.body.id).toBe(made.body.id);
@@ -70,13 +64,11 @@ describe('undertakings over the wire', () => {
     const app = buildApp();
     const matterId = await makeMatter(app);
 
-    const res = await api(app)
-      .post(`/matters/${matterId}/undertakings`)
-      .send({
-        givenOn: '2025-03-01',
-        wording: 'To hold the deposit to the order of the other side pending completion',
-        nonesuch: 1,
-      });
+    const res = await api(app).post(`/matters/${matterId}/undertakings`).send({
+      givenOn: '2025-03-01',
+      wording: 'To hold the deposit to the order of the other side pending completion',
+      nonesuch: 1,
+    });
     expect(res.status).toBe(400);
   });
 
@@ -91,12 +83,10 @@ describe('undertakings over the wire', () => {
   it('404s when the matter is not there', async () => {
     const app = buildApp();
 
-    const res = await api(app)
-      .post('/matters/999999/undertakings')
-      .send({
-        givenOn: '2025-03-01',
-        wording: 'To hold the deposit to the order of the other side pending completion',
-      });
+    const res = await api(app).post('/matters/999999/undertakings').send({
+      givenOn: '2025-03-01',
+      wording: 'To hold the deposit to the order of the other side pending completion',
+    });
     expect(res.status).toBe(404);
   });
 

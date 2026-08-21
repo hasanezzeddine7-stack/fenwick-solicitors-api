@@ -205,3 +205,22 @@ CREATE TABLE IF NOT EXISTS undertakings (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
+
+-- The bill drawn on a matter. It shows the firm's own charges - the profit
+-- * costs, being the time recorded - with VAT on them, and the disbursements
+-- * separately at cost with no VAT added by us. Keeping the two apart is not
+-- * cosmetic: VAT is due on the firm's work and not on money merely passed
+-- * through, so a bill that lumps them taxes the client on a court fee.
+CREATE TABLE IF NOT EXISTS bills (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  matter_id INTEGER NOT NULL,
+  number TEXT NOT NULL,
+  raised_on TEXT NOT NULL,
+  profit_costs_pence INTEGER NOT NULL,
+  vat_pence INTEGER NOT NULL,
+  disbursements_pence INTEGER NOT NULL,
+  total_pence INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS bills_number_idx ON bills (number);
