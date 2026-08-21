@@ -228,3 +228,32 @@ export async function makeUndertaking(
   }
   return res.body.id as number;
 }
+
+export async function makeBill(app: Express, fields: Record<string, unknown> = {}): Promise<number> {
+  const n = next();
+  const matterId = await makeMatter(app);
+  const officeId = await makeOffice(app);
+  const fe = await api(app)
+    .post(`/offices/${officeId}/fee-earners`)
+    .send({
+      sraNumber: `SRA-B-${Date.now()}`,
+      name: 'A',
+      grade: 'associate',
+      hourlyRatePence: 24000,
+    });
+  await api(app)
+    .post(`/matters/${matterId}/time-entries`)
+    .send({ feeEarnerId: fe.body.id, workedOn: '2025-02-10', units: 10, narrative: 'Work' });
+  const res = await api(app)
+    .post('/bills')
+    .send({
+      matterId: matterId,
+      number: `FBILL-1000${n}`,
+      raisedOn: '2025-03-01',
+      ...fields,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makeBill: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
