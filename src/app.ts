@@ -8,6 +8,7 @@ import { requestLogger } from './middleware/requestLogger';
 import { createApiKeyRouter } from './modules/apikeys/apiKey.routes';
 import { createAuditRouter } from './modules/audit/audit.routes';
 import { createAuthRouter } from './modules/auth/auth.routes';
+import { createBillRouter } from './modules/bills/bill.routes';
 import { createClientRouter } from './modules/clients/client.routes';
 import { createLetterRouter, createMatterLetterRouter } from './modules/correspondence/letter.routes';
 import { createDeadlineRouter, createMatterDeadlineRouter } from './modules/deadlines/deadline.routes';
@@ -69,6 +70,7 @@ export function createApp(db: Database): Express {
   app.use('/correspondence', requireApiKey, createLetterRouter(db));
   app.use('/matters', requireApiKey, createMatterUndertakingRouter(db));
   app.use('/undertakings', requireApiKey, createUndertakingRouter(db));
+  app.use('/bills', requireApiKey, createBillRouter(db));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
