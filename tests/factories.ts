@@ -257,3 +257,21 @@ export async function makeBill(app: Express, fields: Record<string, unknown> = {
   }
   return res.body.id as number;
 }
+
+export async function makePayment(app: Express, fields: Record<string, unknown> = {}): Promise<number> {
+  const n = next();
+  const billId = await makeBill(app);
+  const res = await api(app)
+    .post('/payments')
+    .send({
+      billId: billId,
+      paidOn: '2025-08-21',
+      method: 'card',
+      amountPence: 1000,
+      ...fields,
+    });
+  if (res.status !== 201) {
+    throw new Error(`makePayment: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.id as number;
+}
